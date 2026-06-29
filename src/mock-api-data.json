@@ -1,0 +1,122 @@
+{
+  "polygons": [
+    {
+      "id": "engine",
+      "label": "发动机 50%",
+      "points": [
+        {
+          "x": 100,
+          "y": 100
+        },
+        {
+          "x": 200,
+          "y": 100
+        },
+        {
+          "x": 200,
+          "y": 200
+        },
+        {
+          "x": 100,
+          "y": 200
+        }
+      ],
+      "fillColor": "rgba(255, 0, 0, 0.5)",
+      "showLabel": true
+    },
+    {
+      "id": "tire",
+      "label": "轮胎 80%",
+      "points": [
+        {
+          "x": 300,
+          "y": 300
+        },
+        {
+          "x": 400,
+          "y": 300
+        },
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 300,
+          "y": 400
+        }
+      ],
+      "borderColor": "#ffff00"
+    },
+    {
+      "id": "antenna",
+      "label": "天线 50%",
+      "points": [
+        {
+          "x": 500,
+          "y": 100
+        },
+        {
+          "x": 550,
+          "y": 50
+        },
+        {
+          "x": 600,
+          "y": 100
+        }
+      ],
+      "showLabel": false
+    }
+  ],
+  "hs": [
+    {
+      "annotations": [
+        {
+          "id": "1",
+          "class": "person",
+          "x_center_norm": 0.5,
+          "y_center_norm": 0.5,
+          "width_norm": 0.2,
+          "height_norm": 0.3,
+          "label": "火",
+          "confidence": 0.95
+        },
+        {
+          "id": "2",
+          "class": "car",
+          "x_center_norm": 0.3,
+          "y_center_norm": 0.4,
+          "width_norm": 0.15,
+          "height_norm": 0.25,
+          "label": "烟",
+          "confidence": 0.88
+        }
+      ],
+      "imageUrl": "u302png"
+    },
+    {
+      "annotations": [
+        {
+          "id": "3",
+          "class": "person",
+          "x_center_norm": 0.5,
+          "y_center_norm": 0.5,
+          "width_norm": 0.2,
+          "height_norm": 0.3,
+          "label": "person",
+          "confidence": 0.95
+        },
+        {
+          "id": "4",
+          "class": "car",
+          "x_center_norm": 0.3,
+          "y_center_norm": 0.4,
+          "width_norm": 0.15,
+          "height_norm": 0.25,
+          "label": "car",
+          "confidence": 0.88
+        }
+      ],
+      "imageUrl": "u303png"
+    }
+  ]
+}

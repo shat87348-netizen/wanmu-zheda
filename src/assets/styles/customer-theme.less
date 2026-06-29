@@ -1,0 +1,43 @@
+/**
+ * 全局设计令牌(单一来源)—— 海军蓝底 + 青色主色,对齐界面设计规范。
+ *
+ * 说明:
+ *  - antd 组件的主题在 vue.config.js 的 modifyVars 中设置(less 变量随 antd 一起编译)。
+ *    本文件曾用 @primary-color 等 less 变量,但因与 antd.less 分属不同编译单元而从未生效。
+ *  - 现改为定义 :root CSS 变量(全局、真实生效),作为项目自定义组件样式的统一令牌,
+ *    用于逐步替换散落在各 .vue 中的硬编码颜色/圆角。引用方式:color: var(--text-primary);
+ */
+:root {
+  /* —— 底色分层(海军蓝)—— */
+  --bg-base: #0a1622; /* 页面最底色 */
+  --bg-panel: #0f1f2e; /* 面板 / 卡片 / 弹框基底 */
+  --bg-elevated: #16283a; /* 悬浮 / 选中 / 二级容器 */
+  --bg-header: #0c1a28; /* 顶栏 */
+
+  /* —— 强调色(青色)—— */
+  --accent: #1aa5c4;
+  --accent-hover: #46c8de;
+  --accent-active: #14869f;
+  --accent-soft: rgba(26, 165, 196, 0.12); /* 选中/hover 浅底 */
+
+  /* —— 文本 —— */
+  --text-heading: rgba(255, 255, 255, 0.92);
+  --text-primary: rgba(255, 255, 255, 0.85);
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --text-disabled: rgba(255, 255, 255, 0.3);
+
+  /* —— 描边 —— */
+  --border-color: rgba(120, 180, 220, 0.18);
+  --border-split: rgba(120, 180, 220, 0.1);
+
+  /* —— 状态色(沿用设计规范)—— */
+  --success: #45ad8d;
+  --warning: #ecbe84;
+  --error: #ef443c;
+
+  /* —— 圆角(规范偏直角 HUD)—— */
+  --radius-base: 2px;
+
+  /* —— 浮层阴影 —— */
+  --shadow-base: 0 2px 8px rgba(0, 0, 0, 0.5);
+}

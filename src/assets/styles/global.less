@@ -1,0 +1,210 @@
+/**
+ * 全局样式(集中式)—— antd 暗色海军蓝主题强化 + 数据表 + HUD 面板。
+ *
+ * 配合:
+ *  - vue.config.js  → antd 组件主题令牌(权威)
+ *  - customer-theme.less → :root 设计令牌(var(--xxx))
+ * 目的:消除各 .vue 中重复且互相不一致的 antd 覆盖(modal/drawer/table 等)。
+ */
+
+/* ============ 抽屉 Drawer(custom-dark-drawer)============ */
+.custom-dark-drawer {
+  .ant-drawer-content {
+    background-color: var(--bg-panel);
+  }
+  .ant-drawer-header {
+    background-color: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .ant-drawer-title,
+  .ant-drawer-close {
+    color: var(--text-primary);
+  }
+  .ant-drawer-body {
+    background-color: var(--bg-panel);
+    color: var(--text-primary);
+  }
+  .ant-drawer-footer {
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-panel);
+  }
+}
+
+/* ============ 弹框 Modal(含 confirm)============ */
+.ant-modal-content,
+.ant-modal-header,
+.ant-modal-body,
+.ant-modal-footer,
+.ant-modal-confirm .ant-modal-content,
+.ant-modal-confirm .ant-modal-header,
+.ant-modal-confirm .ant-modal-body,
+.ant-modal-confirm .ant-modal-footer {
+  background-color: rgba(15, 31, 46, 0.92) !important;
+}
+.ant-modal-title,
+.ant-modal-body,
+.ant-modal-confirm-title,
+.ant-modal-confirm-content {
+  color: var(--text-primary) !important;
+}
+.ant-modal .ant-modal-header {
+  border-bottom: 1px solid var(--border-color);
+}
+.ant-modal .ant-modal-footer,
+.ant-modal-confirm .ant-modal-footer {
+  border-top: 1px solid var(--border-color);
+}
+.ant-modal .ant-modal-close,
+.ant-modal-confirm .ant-modal-close {
+  color: var(--text-secondary);
+}
+.ant-modal-close:hover {
+  color: #fff;
+}
+.ant-modal-mask {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+}
+
+/* 表单标签文字颜色 */
+.ant-form .ant-form-item-label > label,
+.ant-form-item-label label {
+  color: var(--text-primary);
+}
+
+/* ============ 下拉菜单 dark-dropdown ============ */
+.dark-dropdown {
+  .ant-dropdown-menu {
+    background-color: var(--bg-panel);
+    box-shadow: var(--shadow-base);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-base);
+    padding: 4px 0;
+  }
+  .ant-dropdown-menu-item {
+    color: var(--text-primary);
+    font-size: 14px;
+    padding: 8px 16px;
+    transition: all 0.2s;
+
+    &:hover,
+    &:focus {
+      background-color: var(--bg-elevated);
+      color: #fff;
+    }
+    &:active {
+      background-color: #1d3347;
+      color: #fff;
+    }
+    &-selected {
+      background-color: rgba(26, 165, 196, 0.85);
+      color: #fff;
+      font-weight: 500;
+      &:hover {
+        background-color: rgba(26, 165, 196, 1);
+      }
+    }
+  }
+  .ant-dropdown-menu-item-active {
+    background-color: var(--bg-elevated);
+    color: #fff;
+  }
+}
+
+/* ============ 数据表 Table(斑马纹 + 青色表头,对齐规范)============ */
+.ant-table {
+  color: var(--text-primary);
+
+  .ant-table-thead > tr > th {
+    background: var(--bg-header) !important;
+    color: var(--text-heading);
+    font-weight: 600;
+    border-bottom: 1px solid var(--accent);
+  }
+  .ant-table-tbody > tr > td {
+    border-bottom: 1px solid var(--border-split);
+  }
+  /* 斑马纹 */
+  .ant-table-tbody > tr:nth-child(even) > td {
+    background: rgba(120, 180, 220, 0.04);
+  }
+  /* 悬浮(置于斑马纹之后,确保覆盖)*/
+  .ant-table-tbody > tr:hover > td {
+    background: var(--accent-soft) !important;
+  }
+  /* 勾选行(antd 默认是亮色背景,在暗色主题下会导致文字不可见,这里改为深色高亮)*/
+  .ant-table-tbody > tr.ant-table-row-selected > td,
+  .ant-table-tbody > tr.ant-table-row-selected:hover > td {
+    background: var(--accent-soft) !important;
+  }
+  .ant-table-placeholder {
+    background: transparent;
+    color: var(--text-secondary);
+    border-bottom: none;
+  }
+}
+/* 分页 */
+.ant-pagination-item a {
+  color: var(--text-secondary);
+}
+.ant-pagination-item-active {
+  background: transparent;
+  border-color: var(--accent);
+}
+.ant-pagination-item-active a {
+  color: var(--accent);
+}
+
+/* ============ 数字等宽(KPI / 时间 / 坐标对齐,规范强调数字)============ */
+.tnum,
+.ant-table-tbody > tr > td,
+.ant-statistic-content,
+.ant-table-pagination {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ============ 按钮(规范偏矩形,统一直角)============ */
+.ant-btn {
+  border-radius: var(--radius-base);
+}
+
+/* ============ HUD 面板(四角支架装饰,对齐规范)============ */
+.hud-panel {
+  --hud-color: var(--accent);
+  --hud-arm: 14px; /* 支架臂长 */
+  --hud-thick: 2px; /* 支架粗细 */
+  position: relative;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-base);
+  background-repeat: no-repeat;
+  background-image: linear-gradient(var(--hud-color), var(--hud-color)),
+    linear-gradient(var(--hud-color), var(--hud-color)), linear-gradient(var(--hud-color), var(--hud-color)),
+    linear-gradient(var(--hud-color), var(--hud-color)), linear-gradient(var(--hud-color), var(--hud-color)),
+    linear-gradient(var(--hud-color), var(--hud-color)), linear-gradient(var(--hud-color), var(--hud-color)),
+    linear-gradient(var(--hud-color), var(--hud-color));
+  background-size: var(--hud-arm) var(--hud-thick), var(--hud-thick) var(--hud-arm),
+    /* 左上:横、竖 */ var(--hud-arm) var(--hud-thick), var(--hud-thick) var(--hud-arm),
+    /* 右上 */ var(--hud-arm) var(--hud-thick), var(--hud-thick) var(--hud-arm),
+    /* 左下 */ var(--hud-arm) var(--hud-thick), var(--hud-thick) var(--hud-arm); /* 右下 */
+  background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
+}
+
+/* ============ 全局滚动条(细、低存在感)============ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 180, 220, 0.2);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 180, 220, 0.35);
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
